@@ -1,0 +1,11 @@
+name: 东方财富
+slug: eastmoney
+url: https://www.eastmoney.com
+type: web
+language: zh
+country: CN
+category: finance
+priority: 10
+authorship_score: 70
+fetch_interval_minutes: 30
+config: '{"article_selector":"a[href*=\"news\"]","base_url":"https://www.eastmoney.com","max_articles":20}'

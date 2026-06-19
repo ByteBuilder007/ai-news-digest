@@ -1,0 +1,10 @@
+name: 少数派
+slug: sspai
+url: https://sspai.com/feed
+type: rss
+language: zh
+country: CN
+category: technology
+priority: 30
+authorship_score: 55
+fetch_interval_minutes: 60

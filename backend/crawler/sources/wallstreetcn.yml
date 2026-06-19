@@ -1,0 +1,11 @@
+name: 华尔街见闻
+slug: wallstreetcn
+url: https://wallstreetcn.com
+type: web
+language: zh
+country: CN
+category: finance
+priority: 15
+authorship_score: 75
+fetch_interval_minutes: 30
+config: '{"article_selector":"a[href*=\"articles\"]","base_url":"https://wallstreetcn.com","max_articles":20}'

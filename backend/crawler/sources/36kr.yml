@@ -1,0 +1,10 @@
+name: 36氪
+slug: 36kr
+url: https://36kr.com/feed
+type: rss
+language: zh
+country: CN
+category: technology
+priority: 15
+authorship_score: 70
+fetch_interval_minutes: 30

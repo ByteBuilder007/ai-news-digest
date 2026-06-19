@@ -1,0 +1,11 @@
+name: 网易科技
+slug: 163tech
+url: https://tech.163.com
+type: web
+language: zh
+country: CN
+category: technology
+priority: 20
+authorship_score: 65
+fetch_interval_minutes: 30
+config: '{"article_selector":"a[href*=\"163.com\"][href*=\"article\"],a[href*=\"tech.163\"]","base_url":"https://tech.163.com","max_articles":15}'

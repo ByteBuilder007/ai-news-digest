@@ -1,0 +1,10 @@
+name: 极客公园
+slug: geekpark
+url: https://www.geekpark.net/rss
+type: rss
+language: zh
+country: CN
+category: technology
+priority: 25
+authorship_score: 60
+fetch_interval_minutes: 60

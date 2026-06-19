@@ -1,0 +1,10 @@
+name: InfoQ 中文
+slug: infoq
+url: https://www.infoq.cn/feed
+type: rss
+language: zh
+country: CN
+category: technology
+priority: 25
+authorship_score: 60
+fetch_interval_minutes: 60

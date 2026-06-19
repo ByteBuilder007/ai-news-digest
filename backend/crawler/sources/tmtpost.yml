@@ -1,0 +1,10 @@
+name: 钛媒体
+slug: tmtpost
+url: https://www.tmtpost.com/rss.xml
+type: rss
+language: zh
+country: CN
+category: technology
+priority: 20
+authorship_score: 65
+fetch_interval_minutes: 30

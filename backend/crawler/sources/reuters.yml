@@ -1,0 +1,10 @@
+name: The Guardian World
+slug: guardian-world
+url: https://www.theguardian.com/world/rss
+type: rss
+language: en
+country: UK
+category: world
+priority: 10
+authorship_score: 85
+fetch_interval_minutes: 30

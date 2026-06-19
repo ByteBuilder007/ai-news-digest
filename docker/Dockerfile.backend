@@ -1,0 +1,45 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Use Aliyun Debian mirror
+RUN sed -i 's/deb.debian.org/mirrors.aliyun.com/g' /etc/apt/sources.list.d/debian.sources
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy dependency file
+COPY pyproject.toml ./
+
+# Install Python dependencies via pip (Tsinghua mirror)
+RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    fastapi[standard] uvicorn[standard] \
+    sqlalchemy[asyncio] asyncpg alembic pgvector psycopg2-binary \
+    redis celery[redis] flower \
+    httpx feedparser beautifulsoup4 \
+    openai anthropic google-generativeai \
+    textdistance \
+    pydantic pydantic-settings pydantic-extra-types \
+    python-jose[cryptography] passlib[bcrypt] python-multipart \
+    structlog python-dateutil pytz jinja2 pyyaml markdown \
+    slowapi
+
+# Copy application code
+COPY . .
+
+RUN pip install --no-deps -i https://pypi.tuna.tsinghua.edu.cn/simple schedule
+
+# Entrypoint script for auto-initialization
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

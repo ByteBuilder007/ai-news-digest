@@ -1,0 +1,10 @@
+name: Hacker News
+slug: hackernews
+url: https://hacker-news.firebaseio.com/v0/topstories.json
+type: api
+language: en
+country: US
+category: technology
+priority: 20
+authorship_score: 60
+fetch_interval_minutes: 60
