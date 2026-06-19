@@ -30,17 +30,19 @@ async def list_articles(
     importance: str | None = None,
     is_processed: bool | None = None,
     category: str | None = None,
+    sort_by: str = Query("published_at", pattern="^(published_at|created_at|importance_score)$"),
     user: User | None = Depends(get_current_user),
 ):
-    cache_key = f"articles:list:{skip}:{limit}:{importance or 'all'}:{is_processed}:{category or 'all'}"
+    cache_key = f"articles:list:{skip}:{limit}:{importance or 'all'}:{is_processed}:{category or 'all'}:{sort_by}"
     cached = await cache_get(cache_key)
     if cached:
         return cached
 
+    sort_column = getattr(Article, sort_by)
     query = (
         select(Article)
         .options(selectinload(Article.source), selectinload(Article.categories))
-        .order_by(desc(Article.published_at))
+        .order_by(desc(sort_column))
     )
 
     if importance:

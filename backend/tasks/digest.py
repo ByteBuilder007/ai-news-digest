@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 
 from backend.core.logging import get_logger
 from backend.tasks.celery_app import celery_app
@@ -30,6 +30,8 @@ def generate_daily_digest(db=None):
     try:
         today = date.today()
 
+        # Only use articles crawled today to avoid mixing with old content
+        start_of_day = datetime.combine(today, datetime.min.time())
         query = (
             select(Article)
             .options(selectinload(Article.source), selectinload(Article.categories))
@@ -37,6 +39,7 @@ def generate_daily_digest(db=None):
                 Article.importance_score.in_(["S", "A"]),
                 Article.is_duplicate == False,
                 Article.is_processed == True,
+                Article.created_at >= start_of_day,
             )
             .order_by(Article.importance_score.asc(), desc(Article.published_at))
         )

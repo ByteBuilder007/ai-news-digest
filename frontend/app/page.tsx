@@ -16,21 +16,33 @@ export default function HomePage() {
       try {
         const [digestRes, sRes, aRes] = await Promise.all([
           fetch("/api/v1/digests/today"),
-          fetch("/api/v1/articles?importance=S&limit=50"),
-          fetch("/api/v1/articles?importance=A&limit=100"),
+          fetch("/api/v1/articles?importance=S&limit=50&sort_by=created_at"),
+          fetch("/api/v1/articles?importance=A&limit=100&sort_by=created_at"),
         ]);
 
+        let digestData: Digest | null = null;
         if (digestRes.status === 404) {
-          setDigest(null);
+          // no digest
         } else if (!digestRes.ok) {
           throw new Error("Failed to fetch digest");
         } else {
-          setDigest(await digestRes.json());
+          digestData = await digestRes.json();
+          setDigest(digestData);
         }
 
         const sArticles = sRes.ok ? await sRes.json() : [];
         const aArticles = aRes.ok ? await aRes.json() : [];
-        setArticles([...sArticles, ...aArticles]);
+        // 只保留与日报同一天抓取的文章
+        const digestDate = digestData?.date;
+        const isSameDay = (a: Article) => {
+          if (!digestDate) return true;
+          const created = a.created_at ? new Date(a.created_at) : null;
+          const target = new Date(digestDate);
+          return created && created.toDateString() === target.toDateString();
+        };
+        setArticles(
+          [...sArticles, ...aArticles].filter(isSameDay)
+        );
       } catch {
         setError("无法连接到后端服务");
       } finally {
